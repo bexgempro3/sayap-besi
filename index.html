@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1280, initial-scale=1.0" />
+  <title>Sayap Besi</title>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "/node_modules/three/build/three.module.js",
+        "three/addons/": "/node_modules/three/examples/jsm/"
+      }
+    }
+  </script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 1280px;
+      height: 720px;
+      overflow: hidden;
+      background: #060b16;
+    }
+    canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 1280px;
+      height: 720px;
+      display: block;
+    }
+    .vignette {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(ellipse at center, rgba(14, 22, 38, 0) 56%, rgba(6, 10, 18, 0.62) 100%);
+    }
+  </style>
+</head>
+<body>
+  <canvas id="gl" width="1280" height="720"></canvas>
+  <div class="vignette"></div>
+  <canvas id="ov" width="1280" height="720"></canvas>
+  <script type="module">
+    import { createWorld } from "./src/world.js";
+    import { createDragon } from "./src/dragon.js";
+    import { createSmith } from "./src/tomas.js";
+    import { createKnights } from "./src/knights.js";
+    import { createFX } from "./src/fx.js";
+    import { createOverlay, parseVTT } from "./src/overlay.js";
+    import { createTimeline, DUR, EVENTS } from "./src/timeline.js";
+
+    const params = new URLSearchParams(location.search);
+    const mode = params.get("mode") || "film";
+
+    async function boot() {
+      const world = createWorld(document.getElementById("gl"));
+      const dragon = createDragon(world.scene);
+      const tomas = createSmith(world.scene);
+      const knights = createKnights(world.scene);
+      const fx = createFX(world.scene);
+      const overlay = createOverlay(document.getElementById("ov"));
+
+      let cues = [];
+      try {
+        const res = await fetch("./audio/subtitles.vtt");
+        if (res.ok) cues = parseVTT(await res.text());
+      } catch {}
+
+      await document.fonts.ready;
+
+      const render = createTimeline({ world, dragon, tomas, knights, fx, overlay, cues, mode });
+      window.DUR = DUR;
+      window.EV = EVENTS;
+      window.render = (t) => render(Number(t) || 0);
+      window.render(0);
+      window.READY = true;
+    }
+
+    boot().catch((err) => {
+      console.error("Boot failed:", err);
+      window.__BOOT_ERROR = String(err);
+    });
+  </script>
+</body>
+</html>

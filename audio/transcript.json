@@ -1,0 +1,1403 @@
+{
+  "model": "whisper-large-v3",
+  "duration": 143.99999948800001,
+  "text": " Di kaki pegunungan Kelabu, di sebuah desa yang hampir terlupakan, hiduplah seorang pandai besi tua bernama Tomas. Setiap malam, palunya bernyanyi di atas landasan. Dan setiap malam, ia bekerja sendirian. Hingga suatu malam, di tengah badai salju, sebuah bayangan raksasa jatuh dari langit. Sseekor naga tua. Sayap kirinya robek, ditembus panah para ksatria raja. Tomas mengangkat palunya, siap bertarung. Tapi sang naga hanya menundukkan kepala, lalu berbisik. Buatkan aku sayap, pandai besi. Sebelum mereka datang. Sepanjang musim dingin bengkel kecil itu tak pernah padam Sang naga meniupkan api dan Tomas menempa Seraus Tidak ada yang bisa menangkapnya Obor mereka membelah kegelapan, mendaki menuju desa. Tomas memukul paku terakhir. Sekarang, kawanku, terbanglah. Sang naga mengepakan sayap besinya. Sekali. Dua kali. Baja berderit, salju berhamburan. Dan ia pun terbang. melewati panah, melewati obor, menembus awan, menuju matahari terbit. Para ksatria hanya bisa menatap langit. Dan di desa kecil itu, palu Tomas kembali bernyanyi.",
+  "words": [
+    {
+      "word": "Di",
+      "start": 0,
+      "end": 0.34
+    },
+    {
+      "word": "kaki",
+      "start": 0.34,
+      "end": 0.86
+    },
+    {
+      "word": "pegunungan",
+      "start": 0.86,
+      "end": 1.76
+    },
+    {
+      "word": "Kelabu,",
+      "start": 1.76,
+      "end": 3.06
+    },
+    {
+      "word": "di",
+      "start": 3.06,
+      "end": 3.24
+    },
+    {
+      "word": "sebuah",
+      "start": 3.24,
+      "end": 3.7
+    },
+    {
+      "word": "desa",
+      "start": 3.7,
+      "end": 4.18
+    },
+    {
+      "word": "yang",
+      "start": 4.18,
+      "end": 4.42
+    },
+    {
+      "word": "hampir",
+      "start": 4.42,
+      "end": 5.1
+    },
+    {
+      "word": "terlupakan,",
+      "start": 5.1,
+      "end": 6.82
+    },
+    {
+      "word": "hiduplah",
+      "start": 6.82,
+      "end": 7.32
+    },
+    {
+      "word": "seorang",
+      "start": 7.32,
+      "end": 7.8
+    },
+    {
+      "word": "pandai",
+      "start": 7.8,
+      "end": 8.58
+    },
+    {
+      "word": "besi",
+      "start": 8.58,
+      "end": 9.12
+    },
+    {
+      "word": "tua",
+      "start": 9.12,
+      "end": 9.42
+    },
+    {
+      "word": "bernama",
+      "start": 9.42,
+      "end": 10.16
+    },
+    {
+      "word": "Tomas.",
+      "start": 10.16,
+      "end": 10.76
+    },
+    {
+      "word": "Setiap",
+      "start": 12.12,
+      "end": 12.7
+    },
+    {
+      "word": "malam,",
+      "start": 12.7,
+      "end": 13.94
+    },
+    {
+      "word": "palunya",
+      "start": 13.94,
+      "end": 14.36
+    },
+    {
+      "word": "bernyanyi",
+      "start": 14.36,
+      "end": 15.4
+    },
+    {
+      "word": "di",
+      "start": 15.4,
+      "end": 15.78
+    },
+    {
+      "word": "atas",
+      "start": 15.78,
+      "end": 16
+    },
+    {
+      "word": "landasan.",
+      "start": 16,
+      "end": 16.64
+    },
+    {
+      "word": "Dan",
+      "start": 17.5,
+      "end": 17.7
+    },
+    {
+      "word": "setiap",
+      "start": 17.7,
+      "end": 18.46
+    },
+    {
+      "word": "malam,",
+      "start": 18.46,
+      "end": 19.66
+    },
+    {
+      "word": "ia",
+      "start": 19.66,
+      "end": 19.86
+    },
+    {
+      "word": "bekerja",
+      "start": 19.86,
+      "end": 20.72
+    },
+    {
+      "word": "sendirian.",
+      "start": 20.72,
+      "end": 21.56
+    },
+    {
+      "word": "Hingga",
+      "start": 21.6,
+      "end": 23.46
+    },
+    {
+      "word": "suatu",
+      "start": 23.46,
+      "end": 24.14
+    },
+    {
+      "word": "malam,",
+      "start": 24.14,
+      "end": 25.32
+    },
+    {
+      "word": "di",
+      "start": 25.32,
+      "end": 25.48
+    },
+    {
+      "word": "tengah",
+      "start": 25.48,
+      "end": 25.96
+    },
+    {
+      "word": "badai",
+      "start": 25.96,
+      "end": 26.4
+    },
+    {
+      "word": "salju,",
+      "start": 26.4,
+      "end": 27.7
+    },
+    {
+      "word": "sebuah",
+      "start": 27.7,
+      "end": 28.24
+    },
+    {
+      "word": "bayangan",
+      "start": 28.24,
+      "end": 28.76
+    },
+    {
+      "word": "raksasa",
+      "start": 28.76,
+      "end": 29.48
+    },
+    {
+      "word": "jatuh",
+      "start": 29.48,
+      "end": 30.24
+    },
+    {
+      "word": "dari",
+      "start": 30.24,
+      "end": 30.56
+    },
+    {
+      "word": "langit.",
+      "start": 30.56,
+      "end": 31.08
+    },
+    {
+      "word": "Sseekor",
+      "start": 31.08,
+      "end": 36.6
+    },
+    {
+      "word": "naga",
+      "start": 36.6,
+      "end": 37.08
+    },
+    {
+      "word": "tua.",
+      "start": 37.08,
+      "end": 38.36
+    },
+    {
+      "word": "Sayap",
+      "start": 38.36,
+      "end": 38.96
+    },
+    {
+      "word": "kirinya",
+      "start": 38.96,
+      "end": 39.44
+    },
+    {
+      "word": "robek,",
+      "start": 39.44,
+      "end": 40.66
+    },
+    {
+      "word": "ditembus",
+      "start": 40.66,
+      "end": 41.28
+    },
+    {
+      "word": "panah",
+      "start": 41.28,
+      "end": 41.82
+    },
+    {
+      "word": "para",
+      "start": 41.82,
+      "end": 42.2
+    },
+    {
+      "word": "ksatria",
+      "start": 42.2,
+      "end": 42.8
+    },
+    {
+      "word": "raja.",
+      "start": 42.8,
+      "end": 43.7
+    },
+    {
+      "word": "Tomas",
+      "start": 43.7,
+      "end": 44.84
+    },
+    {
+      "word": "mengangkat",
+      "start": 44.84,
+      "end": 45.5
+    },
+    {
+      "word": "palunya,",
+      "start": 45.5,
+      "end": 46.66
+    },
+    {
+      "word": "siap",
+      "start": 46.66,
+      "end": 47.1
+    },
+    {
+      "word": "bertarung.",
+      "start": 47.1,
+      "end": 48.72
+    },
+    {
+      "word": "Tapi",
+      "start": 48.72,
+      "end": 49.14
+    },
+    {
+      "word": "sang",
+      "start": 49.14,
+      "end": 49.42
+    },
+    {
+      "word": "naga",
+      "start": 49.42,
+      "end": 49.82
+    },
+    {
+      "word": "hanya",
+      "start": 49.82,
+      "end": 50.2
+    },
+    {
+      "word": "menundukkan",
+      "start": 50.2,
+      "end": 51.08
+    },
+    {
+      "word": "kepala,",
+      "start": 51.08,
+      "end": 51.58
+    },
+    {
+      "word": "lalu",
+      "start": 51.6,
+      "end": 52.48
+    },
+    {
+      "word": "berbisik.",
+      "start": 52.48,
+      "end": 53.18
+    },
+    {
+      "word": "Buatkan",
+      "start": 55.46,
+      "end": 55.98
+    },
+    {
+      "word": "aku",
+      "start": 55.98,
+      "end": 56.4
+    },
+    {
+      "word": "sayap,",
+      "start": 56.4,
+      "end": 57.4
+    },
+    {
+      "word": "pandai",
+      "start": 57.4,
+      "end": 57.68
+    },
+    {
+      "word": "besi.",
+      "start": 57.68,
+      "end": 58.12
+    },
+    {
+      "word": "Sebelum",
+      "start": 59.06,
+      "end": 59.54
+    },
+    {
+      "word": "mereka",
+      "start": 59.54,
+      "end": 59.9
+    },
+    {
+      "word": "datang.",
+      "start": 59.9,
+      "end": 60.54
+    },
+    {
+      "word": "Sepanjang",
+      "start": 63.2,
+      "end": 64.14
+    },
+    {
+      "word": "musim",
+      "start": 64.14,
+      "end": 64.56
+    },
+    {
+      "word": "dingin,",
+      "start": 64.56,
+      "end": 65.7
+    },
+    {
+      "word": "bengkel",
+      "start": 65.7,
+      "end": 66.18
+    },
+    {
+      "word": "kecil",
+      "start": 66.18,
+      "end": 66.58
+    },
+    {
+      "word": "itu",
+      "start": 66.58,
+      "end": 66.94
+    },
+    {
+      "word": "tak",
+      "start": 66.94,
+      "end": 67.46
+    },
+    {
+      "word": "pernah",
+      "start": 67.46,
+      "end": 67.94
+    },
+    {
+      "word": "padam.",
+      "start": 67.94,
+      "end": 68.56
+    },
+    {
+      "word": "Sang",
+      "start": 69.48,
+      "end": 69.68
+    },
+    {
+      "word": "naga",
+      "start": 69.68,
+      "end": 70.14
+    },
+    {
+      "word": "meniupkan",
+      "start": 70.14,
+      "end": 71.12
+    },
+    {
+      "word": "api,",
+      "start": 71.12,
+      "end": 71.56
+    },
+    {
+      "word": "dan",
+      "start": 71.56,
+      "end": 72.38
+    },
+    {
+      "word": "Tomas",
+      "start": 72.38,
+      "end": 72.92
+    },
+    {
+      "word": "menempa.",
+      "start": 72.92,
+      "end": 73.62
+    },
+    {
+      "word": "Seraus",
+      "start": 76.16,
+      "end": 76.9
+    },
+    {
+      "word": "Tidak",
+      "start": 93.24,
+      "end": 93.28
+    },
+    {
+      "word": "ada",
+      "start": 93.28,
+      "end": 93.3
+    },
+    {
+      "word": "yang",
+      "start": 93.3,
+      "end": 93.32
+    },
+    {
+      "word": "bisa",
+      "start": 93.32,
+      "end": 93.34
+    },
+    {
+      "word": "menangkapnya.",
+      "start": 93.34,
+      "end": 94.46
+    },
+    {
+      "word": "Obor",
+      "start": 97,
+      "end": 97.32
+    },
+    {
+      "word": "mereka",
+      "start": 97.32,
+      "end": 97.68
+    },
+    {
+      "word": "membelah",
+      "start": 97.68,
+      "end": 98.2
+    },
+    {
+      "word": "kegelapan,",
+      "start": 98.2,
+      "end": 99.3
+    },
+    {
+      "word": "mendaki",
+      "start": 99.3,
+      "end": 99.92
+    },
+    {
+      "word": "menuju",
+      "start": 99.92,
+      "end": 100.46
+    },
+    {
+      "word": "desa.",
+      "start": 100.46,
+      "end": 101.020004
+    },
+    {
+      "word": "Tomas",
+      "start": 103.3,
+      "end": 103.66
+    },
+    {
+      "word": "memukul",
+      "start": 103.66,
+      "end": 104.34
+    },
+    {
+      "word": "paku",
+      "start": 104.34,
+      "end": 104.619995
+    },
+    {
+      "word": "terakhir.",
+      "start": 104.619995,
+      "end": 105.22
+    },
+    {
+      "word": "Sekarang,",
+      "start": 106.16,
+      "end": 106.7
+    },
+    {
+      "word": "kawanku,",
+      "start": 106.7,
+      "end": 107.08
+    },
+    {
+      "word": "terbanglah.",
+      "start": 107.08,
+      "end": 108.4
+    },
+    {
+      "word": "Sang",
+      "start": 110.759995,
+      "end": 111.04
+    },
+    {
+      "word": "naga",
+      "start": 111.04,
+      "end": 111.54
+    },
+    {
+      "word": "mengepakan",
+      "start": 111.54,
+      "end": 112.06
+    },
+    {
+      "word": "sayap",
+      "start": 112.06,
+      "end": 112.68
+    },
+    {
+      "word": "besinya.",
+      "start": 112.68,
+      "end": 113.22
+    },
+    {
+      "word": "Sekali.",
+      "start": 114.54,
+      "end": 114.9
+    },
+    {
+      "word": "Dua",
+      "start": 116.04,
+      "end": 116.259995
+    },
+    {
+      "word": "kali.",
+      "start": 116.259995,
+      "end": 116.54
+    },
+    {
+      "word": "Baja",
+      "start": 117.72,
+      "end": 118.18
+    },
+    {
+      "word": "berderit,",
+      "start": 118.18,
+      "end": 119.4
+    },
+    {
+      "word": "salju",
+      "start": 119.4,
+      "end": 119.86
+    },
+    {
+      "word": "berhamburan.",
+      "start": 119.86,
+      "end": 120.64
+    },
+    {
+      "word": "Dan",
+      "start": 123.22,
+      "end": 123.54
+    },
+    {
+      "word": "ia",
+      "start": 123.54,
+      "end": 123.92
+    },
+    {
+      "word": "pun",
+      "start": 123.92,
+      "end": 124.18
+    },
+    {
+      "word": "terbang.",
+      "start": 124.18,
+      "end": 124.82
+    },
+    {
+      "word": "melewati",
+      "start": 124.9,
+      "end": 126.259995
+    },
+    {
+      "word": "panah,",
+      "start": 126.259995,
+      "end": 127.5
+    },
+    {
+      "word": "melewati",
+      "start": 127.5,
+      "end": 127.880005
+    },
+    {
+      "word": "obor,",
+      "start": 127.880005,
+      "end": 129.14
+    },
+    {
+      "word": "menembus",
+      "start": 129.14,
+      "end": 129.82
+    },
+    {
+      "word": "awan,",
+      "start": 129.82,
+      "end": 130.9
+    },
+    {
+      "word": "menuju",
+      "start": 130.9,
+      "end": 131.42
+    },
+    {
+      "word": "matahari",
+      "start": 131.42,
+      "end": 132.12
+    },
+    {
+      "word": "terbit.",
+      "start": 132.12,
+      "end": 135.12
+    },
+    {
+      "word": "Para",
+      "start": 135.12,
+      "end": 135.38
+    },
+    {
+      "word": "ksatria",
+      "start": 135.38,
+      "end": 135.9
+    },
+    {
+      "word": "hanya",
+      "start": 135.9,
+      "end": 136.18
+    },
+    {
+      "word": "bisa",
+      "start": 136.18,
+      "end": 136.42
+    },
+    {
+      "word": "menatap",
+      "start": 136.42,
+      "end": 136.84
+    },
+    {
+      "word": "langit.",
+      "start": 136.84,
+      "end": 138.86
+    },
+    {
+      "word": "Dan",
+      "start": 138.86,
+      "end": 139.04001
+    },
+    {
+      "word": "di",
+      "start": 139.04001,
+      "end": 139.22
+    },
+    {
+      "word": "desa",
+      "start": 139.22,
+      "end": 139.44
+    },
+    {
+      "word": "kecil",
+      "start": 139.44,
+      "end": 139.88
+    },
+    {
+      "word": "itu,",
+      "start": 139.88,
+      "end": 141.48001
+    },
+    {
+      "word": "palu",
+      "start": 141.48001,
+      "end": 141.7
+    },
+    {
+      "word": "Tomas",
+      "start": 141.7,
+      "end": 142.08
+    },
+    {
+      "word": "kembali",
+      "start": 142.08,
+      "end": 142.86
+    },
+    {
+      "word": "bernyanyi.",
+      "start": 142.86,
+      "end": 154.84
+    }
+  ],
+  "segments": [
+    {
+      "id": 0,
+      "seek": 0,
+      "start": 0,
+      "end": 10.8,
+      "text": " Di kaki pegunungan Kelabu, di sebuah desa yang hampir terlupakan, hiduplah seorang pandai besi tua bernama Tomas.",
+      "tokens": [
+        50365,
+        8789,
+        350,
+        7421,
+        520,
+        7414,
+        1063,
+        282,
+        19158,
+        455,
+        84,
+        11,
+        1026,
+        369,
+        6021,
+        545,
+        730,
+        64,
+        5581,
+        324,
+        2455,
+        347,
+        1796,
+        75,
+        1010,
+        14910,
+        11,
+        16253,
+        44810,
+        545,
+        369,
+        37909,
+        4565,
+        1301,
+        4097,
+        72,
+        33578,
+        272,
+        1248,
+        2404,
+        314,
+        7092,
+        13,
+        50905
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.10058041,
+      "compression_ratio": 1.4166666,
+      "no_speech_prob": 0.008377075
+    },
+    {
+      "id": 1,
+      "seek": 0,
+      "start": 12.12,
+      "end": 16.66,
+      "text": " Setiap malam, palunya bernyanyi di atas landasan.",
+      "tokens": [
+        50971,
+        8928,
+        72,
+        569,
+        2806,
+        335,
+        11,
+        3984,
+        27521,
+        272,
+        1248,
+        88,
+        1325,
+        72,
+        1026,
+        412,
+        296,
+        2117,
+        40336,
+        13,
+        51198
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.10058041,
+      "compression_ratio": 1.4166666,
+      "no_speech_prob": 0.008377075
+    },
+    {
+      "id": 2,
+      "seek": 0,
+      "start": 17.42,
+      "end": 21.6,
+      "text": " Dan setiap malam, ia bekerja sendirian.",
+      "tokens": [
+        51236,
+        3394,
+        992,
+        72,
+        569,
+        2806,
+        335,
+        11,
+        20721,
+        312,
+        5767,
+        2938,
+        2845,
+        347,
+        952,
+        13,
+        51445
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.10058041,
+      "compression_ratio": 1.4166666,
+      "no_speech_prob": 0.008377075
+    },
+    {
+      "id": 3,
+      "seek": 2160,
+      "start": 21.6,
+      "end": 51.6,
+      "text": " Hingga suatu malam, di tengah badai salju, sebuah bayangan raksasa jatuh dari langit. Sseekor naga tua. Sayap kirinya robek, ditembus panah para ksatria raja. Tomas mengangkat palunya, siap bertarung. Tapi sang naga hanya menundukkan kepala,",
+      "tokens": [
+        50365,
+        389,
+        278,
+        3680,
+        459,
+        20546,
+        2806,
+        335,
+        11,
+        1026,
+        10370,
+        545,
+        1578,
+        1301,
+        1845,
+        8954,
+        11,
+        369,
+        6021,
+        545,
+        13642,
+        17017,
+        367,
+        5461,
+        9994,
+        361,
+        267,
+        3232,
+        15597,
+        2265,
+        270,
+        13,
+        318,
+        405,
+        916,
+        284,
+        297,
+        9286,
+        33578,
+        13,
+        318,
+        320,
+        569,
+        33497,
+        28507,
+        744,
+        25714,
+        11,
+        6176,
+        443,
+        21441,
+        2462,
+        545,
+        1690,
+        350,
+        82,
+        267,
+        4668,
+        367,
+        12908,
+        13,
+        314,
+        7092,
+        15330,
+        656,
+        20876,
+        3984,
+        27521,
+        11,
+        1511,
+        569,
+        50098,
+        289,
+        1063,
+        13,
+        25386,
+        9980,
+        297,
+        9286,
+        46291,
+        1706,
+        997,
+        2034,
+        5225,
+        36428,
+        5159,
+        11
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.036294643,
+      "compression_ratio": 1.4846625,
+      "no_speech_prob": 0.0038261414
+    },
+    {
+      "id": 4,
+      "seek": 5160,
+      "start": 51.6,
+      "end": 53.199997,
+      "text": " lalu berbisik.",
+      "tokens": [
+        50365,
+        287,
+        4929,
+        5948,
+        65,
+        271,
+        1035,
+        13,
+        50445
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.20621775,
+      "compression_ratio": 1.3609023,
+      "no_speech_prob": 0.0000022649765
+    },
+    {
+      "id": 5,
+      "seek": 5160,
+      "start": 55.039997,
+      "end": 58.14,
+      "text": " Buatkan aku sayap, pandai besi.",
+      "tokens": [
+        50537,
+        4078,
+        267,
+        5225,
+        21093,
+        584,
+        569,
+        11,
+        4565,
+        1301,
+        4097,
+        72,
+        13,
+        50692
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.20621775,
+      "compression_ratio": 1.3609023,
+      "no_speech_prob": 0.0000022649765
+    },
+    {
+      "id": 6,
+      "seek": 5160,
+      "start": 58.94,
+      "end": 60.579998,
+      "text": " Sebelum mereka datang.",
+      "tokens": [
+        50732,
+        1100,
+        5390,
+        449,
+        23171,
+        1137,
+        656,
+        13,
+        50814
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.20621775,
+      "compression_ratio": 1.3609023,
+      "no_speech_prob": 0.0000022649765
+    },
+    {
+      "id": 7,
+      "seek": 67,
+      "start": 63.14,
+      "end": 96.979996,
+      "text": " Sepanjang musim dingin bengkel kecil itu tak pernah padam Sang naga meniupkan api dan Tomas menempa Seraus Tidak ada yang bisa menangkapnya",
+      "tokens": [
+        50942,
+        318,
+        595,
+        282,
+        26925,
+        1038,
+        332,
+        21211,
+        259,
+        11,
+        272,
+        1501,
+        7124,
+        803,
+        3208,
+        9032,
+        991,
+        41136,
+        6887,
+        335,
+        13,
+        51214,
+        51258,
+        19037,
+        297,
+        9286,
+        1706,
+        72,
+        1010,
+        5225,
+        1882,
+        72,
+        11,
+        3277,
+        314,
+        7092,
+        1706,
+        443,
+        4306,
+        13,
+        51469,
+        51585,
+        318,
+        1663,
+        301,
+        51635,
+        50365,
+        314,
+        327,
+        514,
+        11063,
+        5581,
+        14386,
+        1706,
+        656,
+        34334,
+        7457,
+        13,
+        51864
+      ],
+      "temperature": 0,
+      "avg_logprob": -1.188227,
+      "compression_ratio": 0.85,
+      "no_speech_prob": 0.0025520325
+    },
+    {
+      "id": 8,
+      "seek": 3067,
+      "start": 97,
+      "end": 101.08,
+      "text": " Obor mereka membelah kegelapan, mendaki menuju desa.",
+      "tokens": [
+        50365,
+        422,
+        3918,
+        23171,
+        1334,
+        5390,
+        545,
+        803,
+        10345,
+        3140,
+        11,
+        31161,
+        7421,
+        1706,
+        45652,
+        730,
+        64,
+        13,
+        50569
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.25683388,
+      "compression_ratio": 1.4444444,
+      "no_speech_prob": 0.0009860992
+    },
+    {
+      "id": 9,
+      "seek": 3067,
+      "start": 102.64,
+      "end": 105.240005,
+      "text": " Tomas memukul paku terakhir.",
+      "tokens": [
+        50647,
+        314,
+        7092,
+        1334,
+        2034,
+        425,
+        280,
+        15803,
+        1796,
+        14532,
+        347,
+        13,
+        50777
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.25683388,
+      "compression_ratio": 1.4444444,
+      "no_speech_prob": 0.0009860992
+    },
+    {
+      "id": 10,
+      "seek": 3067,
+      "start": 106.1,
+      "end": 108.46,
+      "text": " Sekarang, kawanku, terbanglah.",
+      "tokens": [
+        50820,
+        24285,
+        289,
+        656,
+        11,
+        350,
+        1607,
+        657,
+        84,
+        11,
+        1796,
+        20106,
+        14918,
+        13,
+        50938
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.25683388,
+      "compression_ratio": 1.4444444,
+      "no_speech_prob": 0.0009860992
+    },
+    {
+      "id": 11,
+      "seek": 3067,
+      "start": 110.5,
+      "end": 113.28,
+      "text": " Sang naga mengepakan sayap besinya.",
+      "tokens": [
+        51040,
+        19037,
+        297,
+        9286,
+        1706,
+        432,
+        79,
+        14910,
+        584,
+        569,
+        4097,
+        28507,
+        13,
+        51179
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.25683388,
+      "compression_ratio": 1.4444444,
+      "no_speech_prob": 0.0009860992
+    },
+    {
+      "id": 12,
+      "seek": 3067,
+      "start": 114.5,
+      "end": 114.92,
+      "text": " Sekali.",
+      "tokens": [
+        51240,
+        24285,
+        5103,
+        13,
+        51261
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.25683388,
+      "compression_ratio": 1.4444444,
+      "no_speech_prob": 0.0009860992
+    },
+    {
+      "id": 13,
+      "seek": 3067,
+      "start": 116.04,
+      "end": 116.56,
+      "text": " Dua kali.",
+      "tokens": [
+        51317,
+        413,
+        4398,
+        41690,
+        13,
+        51343
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.25683388,
+      "compression_ratio": 1.4444444,
+      "no_speech_prob": 0.0009860992
+    },
+    {
+      "id": 14,
+      "seek": 3067,
+      "start": 117.68,
+      "end": 120.72,
+      "text": " Baja berderit, salju berhamburan.",
+      "tokens": [
+        51399,
+        363,
+        12908,
+        5948,
+        1068,
+        270,
+        11,
+        1845,
+        8954,
+        5948,
+        71,
+        2173,
+        12125,
+        13,
+        51551
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.25683388,
+      "compression_ratio": 1.4444444,
+      "no_speech_prob": 0.0009860992
+    },
+    {
+      "id": 15,
+      "seek": 3067,
+      "start": 122.5,
+      "end": 124.899994,
+      "text": " Dan ia pun terbang.",
+      "tokens": [
+        51640,
+        3394,
+        20721,
+        4468,
+        1796,
+        20106,
+        13,
+        51760
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.25683388,
+      "compression_ratio": 1.4444444,
+      "no_speech_prob": 0.0009860992
+    },
+    {
+      "id": 16,
+      "seek": 5857,
+      "start": 124.899994,
+      "end": 144,
+      "text": " melewati panah, melewati obor, menembus awan, menuju matahari terbit. Para ksatria hanya bisa menatap langit. Dan di desa kecil itu, palu Tomas kembali bernyanyi.",
+      "tokens": [
+        50365,
+        385,
+        306,
+        86,
+        6908,
+        2462,
+        545,
+        11,
+        385,
+        306,
+        86,
+        6908,
+        1111,
+        284,
+        11,
+        1706,
+        443,
+        21441,
+        1714,
+        282,
+        11,
+        1706,
+        45652,
+        3803,
+        545,
+        3504,
+        1796,
+        5260,
+        13,
+        11107,
+        350,
+        82,
+        267,
+        4668,
+        46291,
+        14386,
+        1706,
+        267,
+        569,
+        2265,
+        270,
+        13,
+        3394,
+        1026,
+        730,
+        64,
+        803,
+        3208,
+        9032,
+        11,
+        3984,
+        84,
+        314,
+        7092,
+        803,
+        2504,
+        5103,
+        272,
+        1248,
+        88,
+        1325,
+        72,
+        13
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.025477432,
+      "compression_ratio": 1.3252033,
+      "no_speech_prob": 0.00090789795
+    }
+  ]
+}

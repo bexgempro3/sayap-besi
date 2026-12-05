@@ -1,0 +1,20 @@
+{
+  "voice": "Gacrux",
+  "defaultStyle": "warm epic storyteller",
+  "scenes": [
+    { "text": "Di kaki Pegunungan Kelabu, di sebuah desa yang hampir terlupakan, hiduplah seorang pandai besi tua bernama Tomas.", "style": "calm, slow, fairytale" },
+    { "text": "Setiap malam, palunya bernyanyi di atas landasan. Dan setiap malam, ia bekerja sendirian." },
+    { "text": "Hingga suatu malam, di tengah badai salju, sebuah bayangan raksasa jatuh dari langit. <long pause>", "style": "tense, rising suspense" },
+    { "text": "Seekor naga tua. Sayap kirinya robek, ditembus panah para ksatria raja.", "style": "somber, low" },
+    { "text": "Tomas mengangkat palunya, siap bertarung. Tapi sang naga hanya menundukkan kepala, lalu berbisik.", "style": "tense then soft" },
+    { "text": "<whispers> Buatkan aku sayap, pandai besi. Sebelum mereka datang.", "style": "deep ancient whisper" },
+    { "text": "Sepanjang musim dingin, bengkel kecil itu tak pernah padam. Sang naga meniupkan api, dan Tomas menempa.", "style": "warm, determined" },
+    { "text": "Seratus lembar baja tipis. Seribu paku keling. Satu demi satu, sayap itu mulai terbentuk." },
+    { "text": "Lalu, di ujung musim dingin, terompet berbunyi di lembah.", "style": "ominous" },
+    { "text": "Para ksatria raja telah tiba. Obor mereka membelah kegelapan, mendaki menuju desa.", "style": "urgent, building" },
+    { "text": "Tomas memukul paku terakhir. <breath> Sekarang, kawanku. Terbanglah!", "style": "urgent then proud" },
+    { "text": "Sang naga mengepakkan sayap besinya. Sekali. <short pause> Dua kali. <short pause> Baja berderit, salju berhamburan.", "style": "breathless, building" },
+    { "text": "Dan ia pun terbang! Melewati panah, melewati obor, menembus awan, menuju matahari terbit.", "style": "triumphant, soaring" },
+    { "text": "Para ksatria hanya bisa menatap langit. Dan di desa kecil itu, palu Tomas kembali bernyanyi.", "style": "gentle, warm ending" }
+  ]
+}

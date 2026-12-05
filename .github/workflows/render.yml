@@ -1,0 +1,106 @@
+name: Cinecode Render Film
+
+on:
+  workflow_dispatch:
+
+jobs:
+  bundle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Install dependencies & build hybrid audio mix
+        run: |
+          sudo apt-get update && sudo apt-get install -y ffmpeg
+          npm install
+          npx playwright-core install chromium-headless-shell
+          pip install numpy scipy soundfile
+          node scripts/sfx.mjs get --url "https://cdn.freesound.org/previews/256/256862_2276808-hq.mp3" --out assets/sfx/wind.wav
+          node scripts/sfx.mjs get --url "https://cdn.freesound.org/previews/181/181563_1857065-hq.mp3" --out assets/sfx/fire.wav
+          node scripts/sfx.mjs get --url "https://cdn.freesound.org/previews/386/386116_1655965-hq.mp3" --out assets/sfx/anvil.wav
+          node scripts/sfx.mjs get --url "https://cdn.freesound.org/previews/270/270589_3094998-hq.mp3" --out assets/sfx/anvil2.wav
+          node scripts/sfx.mjs get --url "https://cdn.freesound.org/previews/328/328819_4705945-hq.mp3" --out assets/sfx/gallop.wav
+          node scripts/sfx.mjs get --url "https://cdn.freesound.org/previews/714/714562_15506910-hq.mp3" --trim 0:5.5 --out assets/sfx/horn.wav
+          node scripts/sfx.mjs get --url "https://cdn.freesound.org/previews/244/244926_3983630-hq.mp3" --out assets/sfx/fire_whoosh.wav
+          node scripts/sfx.mjs get --url "https://cdn.freesound.org/previews/145/145729_1969152-hq.mp3" --trim 0:4.0 --out assets/sfx/dragon_roar.wav
+          node scripts/sfx.mjs get --url "https://cdn.freesound.org/previews/384/384909_984733-hq.mp3" --out assets/sfx/arrow.wav
+          node scripts/events.mjs . --out audio/events.json --angle swiftshader
+          python3 audio/mix.py
+      - name: Upload bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: film-bundle
+          path: |
+            index.html
+            package.json
+            src/
+            assets/
+            audio/
+            scripts/
+            node_modules/
+          retention-days: 1
+
+  render:
+    needs: bundle
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 16
+      matrix:
+        chunk: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - uses: actions/download-artifact@v4
+        with:
+          name: film-bundle
+      - name: Install Playwright headless shell & ffmpeg
+        run: |
+          sudo apt-get update && sudo apt-get install -y ffmpeg
+          node ./node_modules/playwright-core/cli.js install chromium-headless-shell
+      - name: Render chunk ${{ matrix.chunk }}/16
+        run: |
+          mkdir -p out
+          node scripts/render.mjs . --chunk ${{ matrix.chunk }}/16 --out out/chunk_${{ matrix.chunk }}.mp4 --fps 24 --size 1280x720 --workers 2 --crf 23 --preset fast --angle swiftshader
+      - name: Upload chunk
+        uses: actions/upload-artifact@v4
+        with:
+          name: chunk-${{ matrix.chunk }}
+          path: out/chunk_${{ matrix.chunk }}.mp4
+          retention-days: 1
+
+  merge:
+    needs: [bundle, render]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - uses: actions/download-artifact@v4
+        with:
+          name: film-bundle
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: chunk-*
+          merge-multiple: true
+          path: out/chunks
+      - name: Concatenate chunks and mux audio
+        run: |
+          sudo apt-get update && sudo apt-get install -y ffmpeg
+          mkdir -p out
+          for i in $(seq 0 15); do
+            echo "file 'chunks/chunk_${i}.mp4'" >> out/list.txt
+          done
+          ffmpeg -y -loglevel error -f concat -safe 0 -i out/list.txt -c copy -movflags +faststart out/video_only.mp4
+          node scripts/render.mjs --mux-only out/video_only.mp4 --audio audio/mix.wav --lufs -14 --out out/film.mp4
+          ffprobe -v error -show_entries format=duration,size -show_entries stream=codec_type,codec_name,width,height,r_frame_rate,pix_fmt,sample_rate,channels -of json out/film.mp4
+          ffmpeg -i out/film.mp4 -vf "blackdetect=d=0.5:pix_th=0.05" -af "volumedetect,ebur128=framelog=quiet" -f null - 2>&1 | grep -E "black_start|max_volume|mean_volume|I:|Peak:" || true
+      - name: Upload final film
+        uses: actions/upload-artifact@v4
+        with:
+          name: final-film
+          path: out/film.mp4
+          retention-days: 1

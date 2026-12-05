@@ -1,0 +1,61 @@
+name: Cinecode QA & Look-Dev
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "QA mode: lookdev, qa, styleref"
+        required: true
+        default: "lookdev"
+        type: choice
+        options:
+          - lookdev
+          - qa
+          - styleref
+      lookdev_times:
+        description: "Space-separated timestamps for lookdev"
+        required: false
+        default: "16.05 72.2 134.8"
+      motion_range:
+        description: "Motion burst range start:end:step for qa"
+        required: false
+        default: "116.0:118.5:0.5"
+      styleref_times:
+        description: "4 timestamps for style-ref.jpg (wide detail lighting type)"
+        required: false
+        default: "8.0 85.0 72.4 148.5"
+
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Install dependencies
+        run: |
+          sudo apt-get update && sudo apt-get install -y ffmpeg
+          npm install
+          npx playwright-core install chromium-headless-shell
+      - name: Run Look-Dev + Model Sheet
+        if: ${{ inputs.mode == 'lookdev' }}
+        run: |
+          node scripts/still.mjs . ${{ inputs.lookdev_times }} --size 1280x720 --out out/lookdev --angle swiftshader
+          node scripts/still.mjs . 0 1 2 3 --q mode=sheet --size 1280x720 --scale 0.5 --cols 2 --sheet out/lookdev/model-sheet.jpg --angle swiftshader
+      - name: Run Contact-Sheet QA & Audio Mix Check
+        if: ${{ inputs.mode == 'qa' }}
+        run: |
+          node scripts/still.mjs . --count 9 --size 1280x720 --scale 0.5 --sheet out/qa/contact-scenes.jpg --angle swiftshader
+          node scripts/still.mjs . --range ${{ inputs.motion_range }} --size 1280x720 --scale 0.5 --cols 3 --sheet out/qa/contact-motion.jpg --angle swiftshader
+          node scripts/still.mjs . 42.5 58.5 98.5 128.4 --size 1280x720 --scale 0.5 --cols 2 --sheet out/qa/contact-heroes.jpg --angle swiftshader
+      - name: Run Style-Ref
+        if: ${{ inputs.mode == 'styleref' }}
+        run: |
+          node scripts/still.mjs . ${{ inputs.styleref_times }} --size 1280x720 --scale 0.75 --cols 2 --sheet out/style-ref.jpg --angle swiftshader
+      - name: Upload QA artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: qa-${{ inputs.mode }}
+          path: out/
+          retention-days: 1
