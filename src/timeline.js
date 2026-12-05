@@ -357,8 +357,8 @@ export function createTimeline({ world, dragon, tomas, knights, fx, overlay, cue
       tP.pos = [lerp(0.2, 0.6, stepK), 0, lerp(1.8, 3.1, stepK)]; tP.yaw = 0.15; tP.tongs = false;
       tP.rSh = -0.2; tP.rEl = -0.3; tP.lSh = lerp(-0.3, -1.0, stepK);
       const talk = (smooth(57.3, 57.6, t) * (1 - smooth(60.1, 60.4, t)) + smooth(60.9, 61.1, t) * (1 - smooth(62.7, 63.0, t)));
-      dP.pos = [1.6, 0, 9.2]; dP.yaw = 3.02; dP.bodyY = 1.05;
-      dP.neckLift = -0.25; dP.neckCurl = 0.25; dP.headPitch = 0.12;
+      dP.pos = [1.6, 0, 9.2]; dP.yaw = 3.02; dP.bodyY = 1.3;
+      dP.neckLift = -0.06; dP.neckCurl = 0.16; dP.headPitch = 0.08;
       dP.jaw = 0.04 + talk * (0.14 + 0.08 * Math.sin(t * 10));
       dP.wingL = wingPose(0.06, -0.1, 0.12, 0.85, 0.35); dP.wingR = wingPose(0.25, 0.4, 0.8, 0.45);
       camMode = "s6_whisper";
