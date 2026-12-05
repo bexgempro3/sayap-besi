@@ -10,9 +10,9 @@ export function createDragon(scene) {
   const mScale = M(0x7a1f1a), mBelly = M(0xb8642e, { roughness: 0.8 }), mDark = M(0x3d0f0d), mHorn = M(0xd8c9a8, { roughness: 0.6 });
   const mEye = new THREE.MeshStandardMaterial({ color: 0x331a00, emissive: 0xffc23a, emissiveIntensity: 2.5 });
   const mBone = M(0x5a1714);
-  const mIron = M(0x50555e, { metalness: 0.85, roughness: 0.35 });
+  const mIron = M(0x8fa0b5, { metalness: 0.78, roughness: 0.28, emissive: 0x16202e });
   const mMem = new THREE.MeshStandardMaterial({ color: 0x5e1714, side: THREE.DoubleSide, flatShading: true, roughness: 0.85, emissive: 0x1a0402 });
-  const mMemIron = new THREE.MeshStandardMaterial({ color: 0x24262b, side: THREE.DoubleSide, flatShading: true, roughness: 0.6, metalness: 0.6 });
+  const mMemIron = new THREE.MeshStandardMaterial({ color: 0x485668, side: THREE.DoubleSide, flatShading: true, roughness: 0.36, metalness: 0.72, emissive: 0x121b28 });
   const ico = new THREE.IcosahedronGeometry(1, 1);
   const ico0 = new THREE.IcosahedronGeometry(1, 0);
   const cone = new THREE.ConeGeometry(1, 1, 5);
@@ -37,9 +37,9 @@ export function createDragon(scene) {
   const neckBase = new THREE.Group(); neckBase.position.set(0, 0.7, 1.9); chest.add(neckBase); parent = neckBase;
   for (let i = 0; i < NN; i++) {
     const g = new THREE.Group(); g.position.z = i === 0 ? 0 : 0.62; parent.add(g);
-    const r = lerp(0.78, 0.42, i / (NN - 1));
-    mesh(ico, mScale, r, r * 0.95, 0.55, 0, 0, 0.3, g);
-    mesh(ico0, mBelly, r * 0.75, r * 0.5, 0.45, 0, -r * 0.45, 0.3, g);
+    const r = lerp(0.76, 0.44, i / (NN - 1));
+    mesh(ico, mScale, r, r * 0.92, 0.78, 0, 0, 0.3, g);
+    mesh(ico0, mBelly, r * 0.72, r * 0.48, 0.72, 0, -r * 0.45, 0.3, g);
     const sp = mesh(cone, mDark, 0.1, 0.4, 0.18, 0, r * 0.9, 0.3, g); sp.rotation.x = -0.5;
     neck.push(g); parent = g;
   }
@@ -68,8 +68,8 @@ export function createDragon(scene) {
   const NT = 11;
   for (let i = 0; i < NT; i++) {
     const g = new THREE.Group(); g.position.z = i === 0 ? 0 : -0.75; parent.add(g);
-    const r = lerp(0.85, 0.12, i / (NT - 1));
-    mesh(ico, mScale, r, r * 0.9, 0.5, 0, 0, -0.35, g);
+    const r = lerp(0.85, 0.14, i / (NT - 1));
+    mesh(ico, mScale, r, r * 0.88, 0.74, 0, 0, -0.35, g);
     const sp = mesh(cone, mDark, 0.06 + r * 0.12, 0.25 + r * 0.4, 0.15, 0, r * 0.85, -0.35, g); sp.rotation.x = -0.6;
     tail.push(g); parent = g;
   }
@@ -137,8 +137,8 @@ export function createDragon(scene) {
 
   // iron plates for left wing (exactly 100)
   const NPL = 100;
-  const plateGeo = new THREE.BoxGeometry(1, 0.05, 1);
-  const plates = new THREE.InstancedMesh(plateGeo, new THREE.MeshStandardMaterial({ color: 0xffffff, metalness: 0.85, roughness: 0.28, flatShading: true }), NPL);
+  const plateGeo = new THREE.BoxGeometry(1, 0.065, 1);
+  const plates = new THREE.InstancedMesh(plateGeo, new THREE.MeshStandardMaterial({ color: 0xeaf2fa, metalness: 0.72, roughness: 0.24, emissive: 0x1b2838, flatShading: true }), NPL);
   plates.castShadow = true; plates.frustumCulled = false; root.add(plates);
   const plateDefs = [];
   // triangles indices in membrane order; distribute plates by rows across the 4 finger panels + body panel
@@ -223,13 +223,13 @@ export function createDragon(scene) {
       const vis = i < count ? 1 : 0;
       const grow = clamp((count - i) * 1.0, 0, 1);
       const len = (C.distanceTo(A) + B.distanceTo(A)) * 0.5;
-      sc.set(d.s * len * 0.2 * grow, 1, d.s * len * 0.17 * grow);
+      sc.set(d.s * len * 0.28 * grow, 1.2, d.s * len * 0.24 * grow);
       if (!vis) sc.set(0.0001, 0.0001, 0.0001);
       tmpM.compose(pp, qq, sc);
       plates.setMatrixAt(i, tmpM);
       const heat = hot ? clamp(1 - (count - i) / 6, 0, 1) : 0;
-      const tint = 0.78 + ((i * 37) % 10) * 0.018;
-      col.setRGB(tint + heat * 1.3, tint * 1.03 + heat * 0.35, tint * 1.09 - heat * 0.55);
+      const tint = 0.84 + ((i * 37) % 10) * 0.018;
+      col.setRGB(tint + heat * 1.4, tint * 1.04 + heat * 0.38, tint * 1.12 - heat * 0.55);
       plates.setColorAt(i, col);
     }
     plates.instanceMatrix.needsUpdate = true;
@@ -238,7 +238,7 @@ export function createDragon(scene) {
 
   const api = {
     root, hips, head, jaw, mouthTip, nostrilL, eyeL, wingL, wingR, plates, arrows: arrowGrp, mEye,
-    mouthWorld: V(), eyeWorld: V(), nostrilWorld: V(), wingTipWorld: V(),
+    mouthWorld: V(), eyeWorld: V(), nostrilWorld: V(), wingTipWorld: V(), headWorld: V(), shoulderLWorld: V(), wingMidLWorld: V(),
     update(P, t) {
       root.position.set(P.pos[0], P.pos[1], P.pos[2]);
       root.rotation.set(P.pitch || 0, P.yaw || 0, P.roll || 0, "YXZ");
@@ -290,6 +290,9 @@ export function createDragon(scene) {
       api.eyeWorld.setFromMatrixPosition(eyeL.matrixWorld);
       api.nostrilWorld.setFromMatrixPosition(nostrilL.matrixWorld);
       api.wingTipWorld.setFromMatrixPosition(wingL.fingers[1].tip.matrixWorld);
+      api.headWorld.setFromMatrixPosition(head.matrixWorld);
+      api.shoulderLWorld.setFromMatrixPosition(wingL.shoulder.matrixWorld);
+      api.wingMidLWorld.setFromMatrixPosition(wingL.wrist.matrixWorld);
       api.headForward = V().set(0, 0, 1).transformDirection(head.matrixWorld);
     },
     plateWorld(i, out) { plates.getMatrixAt(i, tmpM); out.setFromMatrixPosition(tmpM).applyMatrix4(root.matrixWorld); return out; },

@@ -219,7 +219,7 @@ export function createWorld(canvas) {
   addBox(mats.wood, 0.7, 0.55, 0.7, 0, 0.27, 0, anvil);
   addBox(mats.iron, 0.36, 0.25, 0.3, 0, 0.67, 0, anvil);
   addBox(mats.iron, 0.9, 0.18, 0.38, 0, 0.88, 0, anvil);
-  const horn = new THREE.Mesh(new THREE.ConeGeometry(0.17, 0.5, 6), mats.iron); horn.rotation.z = Math.PI / 2; horn.position.set(0.68, 0.88, 0); anvil.add(horn);
+  const horn = new THREE.Mesh(new THREE.ConeGeometry(0.11, 0.44, 6), mats.iron); horn.rotation.z = -Math.PI / 2; horn.position.set(0.64, 0.88, 0); anvil.add(horn);
   const hotBar = addBox(mats.hotBar, 0.45, 0.05, 0.08, -0.25, 1.0, 0.0, anvil, false);
   // props
   const barrel = new THREE.Mesh(new THREE.CylinderGeometry(0.4, 0.38, 0.8, 8), mats.woodMid); barrel.position.set(1.6, 0.4, -0.2); barrel.castShadow = true; forge.add(barrel);

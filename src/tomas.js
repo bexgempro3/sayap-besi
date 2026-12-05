@@ -27,8 +27,8 @@ export function createSmith(scene) {
   const neck = new THREE.Group(); neck.position.y = 0.68; torso.add(neck);
   const head = new THREE.Group(); head.position.y = 0.18; neck.add(head);
   mk(ico, mSkin, 0.13, 0.15, 0.14, 0, 0, 0, head);
-  mk(cone, mBeard, 0.14, 0.32, 0.1, 0, -0.17, 0.07, head).rotation.x = Math.PI + 0.25;
-  mk(ico0, mBeard, 0.11, 0.04, 0.06, 0, -0.01, 0.12, head); // moustache
+  mk(cone, mBeard, 0.115, 0.22, 0.085, 0, -0.125, 0.035, head).rotation.x = Math.PI - 0.12;
+  mk(ico0, mBeard, 0.095, 0.032, 0.045, 0, -0.025, 0.105, head); // moustache
   mk(cone, mSkin, 0.03, 0.08, 0.03, 0, 0.02, 0.15, head).rotation.x = Math.PI / 2;
   mk(ico, mCap, 0.145, 0.08, 0.15, 0, 0.1, -0.01, head);
   mk(ico0, M(0x111111), 0.018, 0.018, 0.018, 0.05, 0.04, 0.125, head);
@@ -46,10 +46,10 @@ export function createSmith(scene) {
   }
   // hammer in right hand (head along -y beyond hand when arm forward)
   const hammer = new THREE.Group(); arms.R.hand.add(hammer);
-  hammer.rotation.x = Math.PI / 2;
-  mk(cyl, mWood, 0.022, 0.5, 0.022, 0, -0.2, 0, hammer);
-  const hHead = mk(box, mIron, 0.09, 0.09, 0.22, 0, -0.44, 0, hammer);
-  const hammerHead = new THREE.Object3D(); hammerHead.position.set(0, -0.44, 0.1); hammer.add(hammerHead);
+  hammer.rotation.x = 0.25;
+  mk(cyl, mWood, 0.022, 0.52, 0.022, 0, -0.22, 0, hammer);
+  const hHead = mk(box, mIron, 0.095, 0.095, 0.23, 0, -0.45, 0.04, hammer);
+  const hammerHead = new THREE.Object3D(); hammerHead.position.set(0, -0.45, 0.12); hammer.add(hammerHead);
   // tongs in left hand
   const tongs = new THREE.Group(); arms.L.hand.add(tongs); tongs.rotation.x = 0.2;
   mk(box, mIron, 0.02, 0.5, 0.02, 0.015, -0.25, 0, tongs);

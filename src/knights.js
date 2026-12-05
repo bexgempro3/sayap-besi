@@ -29,17 +29,20 @@ export function knightState(t, i, out) {
 export function createKnights(scene) {
   const M = (c, o = {}) => new THREE.MeshStandardMaterial({ color: c, flatShading: true, roughness: 0.8, ...o });
   const box = new THREE.BoxGeometry(1, 1, 1);
+  const cyl = new THREE.CylinderGeometry(0.45, 0.55, 1, 7);
+  const cone = new THREE.ConeGeometry(0.55, 1, 6);
   const parts = {
-    body: new THREE.InstancedMesh(box, M(0x2a2420), NK),
-    neck: new THREE.InstancedMesh(box, M(0x2a2420), NK),
-    head: new THREE.InstancedMesh(box, M(0x2a2420), NK),
-    legs: new THREE.InstancedMesh(box, M(0x1e1a17), NK * 4),
-    rider: new THREE.InstancedMesh(box, M(0x7a1f1a), NK),
-    helm: new THREE.InstancedMesh(new THREE.CylinderGeometry(1, 1, 1, 7), M(0x8a9099, { metalness: 0.8, roughness: 0.35 }), NK),
+    body: new THREE.InstancedMesh(cyl, M(0x3a2e26, { roughness: 0.85 }), NK),
+    neck: new THREE.InstancedMesh(cyl, M(0x3a2e26, { roughness: 0.85 }), NK),
+    head: new THREE.InstancedMesh(cone, M(0x2e241d, { roughness: 0.85 }), NK),
+    legs: new THREE.InstancedMesh(box, M(0x241d18), NK * 4),
+    rider: new THREE.InstancedMesh(cyl, M(0x8c231c, { roughness: 0.65 }), NK),
+    shield: new THREE.InstancedMesh(cone, M(0x9ca6b2, { metalness: 0.78, roughness: 0.3, emissive: 0x10141a }), NK),
+    helm: new THREE.InstancedMesh(cone, M(0xaab4c0, { metalness: 0.82, roughness: 0.28, emissive: 0x141a22 }), NK),
     stick: new THREE.InstancedMesh(box, M(0x3a2a22), NK),
-    flame: new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 0), new THREE.MeshBasicMaterial({ color: 0xffb04a }), NK),
+    flame: new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 0), new THREE.MeshBasicMaterial({ color: 0xffc055 }), NK),
     lance: new THREE.InstancedMesh(box, M(0x6b4a35), NK),
-    banner: new THREE.InstancedMesh(box, new THREE.MeshStandardMaterial({ color: 0x9a2a1e, side: THREE.DoubleSide, flatShading: true }), NK),
+    banner: new THREE.InstancedMesh(box, new THREE.MeshStandardMaterial({ color: 0xb0281c, side: THREE.DoubleSide, flatShading: true }), NK),
   };
   const grp = new THREE.Group(); scene.add(grp);
   for (const k in parts) { parts[k].castShadow = k !== "flame"; parts[k].frustumCulled = false; grp.add(parts[k]); }
@@ -61,19 +64,20 @@ export function createKnights(scene) {
         const ph = t * 7.5 + i * 1.3;
         const bob = Math.abs(Math.sin(ph)) * 0.12 * st.moving;
         root.position.copy(st.pos); root.rotation.set(0, st.yaw, 0); root.updateMatrix();
-        put(parts.body, i, 0, 1.35 + bob, 0, 0.7, 0.75, 1.7);
-        put(parts.neck, i, 0, 1.85 + bob, 0.85, 0.35, 0.8, 0.4, 0.5);
-        put(parts.head, i, 0, 2.1 + bob, 1.15, 0.3, 0.3, 0.7, 0.3);
+        put(parts.body, i, 0, 1.38 + bob, 0, 0.72, 1.75, 0.75, Math.PI / 2);
+        put(parts.neck, i, 0, 1.9 + bob, 0.82, 0.38, 0.85, 0.44, 0.55);
+        put(parts.head, i, 0, 2.15 + bob, 1.2, 0.36, 0.72, 0.36, Math.PI * 0.62);
         for (let l = 0; l < 4; l++) {
           const lz = l < 2 ? 0.6 : -0.6, lx = l % 2 ? 0.22 : -0.22;
           const sw = Math.sin(ph + (l === 0 || l === 3 ? 0 : Math.PI)) * 0.5 * st.moving;
           child.position.set(lx, 0.95 + bob, lz); child.rotation.set(sw, 0, 0); child.scale.set(0.16, 1, 0.16);
           child.updateMatrix(); tv.set(0, -0.5, 0);
-          const m = new THREE.Matrix4().makeTranslation(lx, 0.95 + bob, lz).multiply(new THREE.Matrix4().makeRotationX(sw)).multiply(new THREE.Matrix4().makeTranslation(0, -0.47, 0)).multiply(new THREE.Matrix4().makeScale(0.16, 0.95, 0.16));
+          const m = new THREE.Matrix4().makeTranslation(lx, 0.95 + bob, lz).multiply(new THREE.Matrix4().makeRotationX(sw)).multiply(new THREE.Matrix4().makeTranslation(0, -0.47, 0)).multiply(new THREE.Matrix4().makeScale(0.14, 0.95, 0.14));
           parts.legs.setMatrixAt(i * 4 + l, new THREE.Matrix4().multiplyMatrices(root.matrix, m));
         }
-        put(parts.rider, i, 0, 2.2 + bob, -0.1, 0.5, 0.85, 0.35, -0.05);
-        put(parts.helm, i, 0, 2.82 + bob, -0.1, 0.17, 0.32, 0.17, -lookUp * 0.6);
+        put(parts.rider, i, 0, 2.22 + bob, -0.08, 0.55, 0.92, 0.42, -0.05);
+        put(parts.shield, i, -0.34, 2.18 + bob, 0.12, 0.12, 0.65, 0.46, Math.PI, 0.25);
+        put(parts.helm, i, 0, 2.86 + bob, -0.08, 0.34, 0.44, 0.34, -lookUp * 0.6);
         const hm = new THREE.Vector3(0, 2.82 + bob, -0.1).applyMatrix4(root.matrix); heads[i].copy(hm);
         const hasTorch = i % 2 === 0;
         if (hasTorch) {

@@ -219,6 +219,7 @@ export function createTimeline({ world, dragon, tomas, knights, fx, overlay, cue
 
     // ---------- character default states ----------
     let dVis = false;
+    let camMode = null; // deferred camera tracking dragon world joints after dragon.update()
     const dP = {
       pos: [1.6, 0, 9.2], yaw: 3.02, pitch: 0, roll: 0, bodyY: 1.5, bodyPitch: 0, bodyRoll: 0,
       neckLift: 0.3, neckYaw: 0, neckCurl: 0.1, headPitch: 0.05, headYaw: 0, headRoll: 0, jaw: 0.04,
@@ -324,12 +325,12 @@ export function createTimeline({ world, dragon, tomas, knights, fx, overlay, cue
       dP.wingR = wingPose(0.25, 0.4, 0.82, 0.45);
       if (t < 35.5) fx.snowBlast(t, 32.0, new THREE.Vector3(1.6, 0, 9.2), 14, 300, 12, 3.2, 3.2);
       if (t < 39.8) {
-        const k = easeInOut(range(t, 33.8, 39.8));
-        setCam(lerp(-1.2, -0.4, k), lerp(1.15, 1.85, k), lerp(2.2, 1.4, k), lerp(2.2, 2.3, k), lerp(0.95, 1.65, k), lerp(4.2, 4.0, k), 36);
+        camMode = "s4_face";
       } else {
-        // Dramatic pan showing full torn left wing + embedded arrows in snow!
+        // Dramatic high-3/4 reveal of torn left wing + embedded arrows in snow
         const k = easeInOut(range(t, 39.8, 45.7));
-        setCam(lerp(-6.2, -10.2, k), lerp(3.8, 5.2, k), lerp(4.0, 10.8, k), lerp(-1.5, -2.2, k), lerp(1.3, 1.2, k), lerp(7.8, 8.6, k), 42);
+        fxLight.position.set(-4.0, 5.5, 9.0); fxLight.color.setHex(0x9fc2f0); fxLight.intensity = 28;
+        setCam(lerp(-9.5, -11.5, k), lerp(5.4, 6.5, k), lerp(4.8, 11.8, k), lerp(-1.2, -2.0, k), lerp(1.3, 1.1, k), lerp(7.8, 8.6, k), 42);
       }
     } else if (t < 55.6) {
       // S5: Tomas raises hammer to fight -> Dragon bows humbly in snow
@@ -360,21 +361,20 @@ export function createTimeline({ world, dragon, tomas, knights, fx, overlay, cue
       dP.neckLift = -0.25; dP.neckCurl = 0.25; dP.headPitch = 0.12;
       dP.jaw = 0.04 + talk * (0.14 + 0.08 * Math.sin(t * 10));
       dP.wingL = wingPose(0.06, -0.1, 0.12, 0.85, 0.35); dP.wingR = wingPose(0.25, 0.4, 0.8, 0.45);
-      const k = easeInOut(range(t, 55.6, 64.5));
-      setCam(lerp(-1.1, -0.6, k), lerp(1.15, 1.35, k), lerp(2.6, 2.3, k), 2.1, 1.0, 4.4, 28);
+      camMode = "s6_whisper";
     } else if (t < 77.5) {
       // S7: All winter long -> Dragon breathes fire into hearth -> Tomas forges steel!
       dVis = true;
-      dP.pos = [-4.2, 0, 4.8]; dP.yaw = 2.82; dP.bodyY = 1.35;
-      dP.neckLift = lerp(0.18, 0.02, fireBoost); dP.neckYaw = -0.08; dP.headPitch = lerp(0.05, 0.22, fireBoost);
-      dP.jaw = 0.05 + fireBoost * 0.42;
+      dP.pos = [-5.8, 0, 5.6]; dP.yaw = 2.72; dP.bodyY = 1.35;
+      dP.neckLift = lerp(0.18, 0.04, fireBoost); dP.neckYaw = -0.06; dP.headPitch = lerp(0.05, 0.18, fireBoost);
+      dP.jaw = 0.05 + fireBoost * 0.45;
       dP.wingL = wingPose(0.18, 0.25, 0.65, 0.55, 0.2); dP.wingR = wingPose(0.32, 0.45, 0.8, 0.45);
       dP.ironWing = t > 74.0; dP.plates = t > 74.0 ? 8 : 0;
 
       Object.assign(tP, strikeArm(t, S7_HITS));
       if (t < 73.5) { tP.rSh = -0.5; tP.rEl = -0.7; tP.headYaw = 0.55; } // watching dragon light coals
       if (t >= 71.3 && t <= 74.5) {
-        fxLight.position.set(-2.3, 1.4, -1.4); fxLight.color.setHex(0xffaa44); fxLight.intensity = 75 * flk * fireBoost;
+        fxLight.position.set(-2.3, 1.6, -1.4); fxLight.color.setHex(0xffaa44); fxLight.intensity = 82 * flk * fireBoost;
       }
       ov.flash = hit(t, 77.3, 0.04, 0.14) * 0.9;
       if (t < 70.5) {
@@ -382,7 +382,7 @@ export function createTimeline({ world, dragon, tomas, knights, fx, overlay, cue
         setCam(lerp(-14, -7.5, k), lerp(7.5, 3.6, k), lerp(18.5, 11.5, k), lerp(-1.5, -1.2, k), lerp(1.8, 1.4, k), lerp(1.0, 0.5, k), 42);
       } else {
         const k = easeInOut(range(t, 70.5, 77.5));
-        setCam(lerp(4.4, 2.2, k), lerp(2.1, 1.7, k), lerp(3.4, 2.5, k), lerp(-1.8, -0.4, k), lerp(1.3, 1.15, k), lerp(-1.0, -0.1, k), 38);
+        setCam(lerp(4.6, 2.4, k), lerp(2.0, 1.7, k), lerp(3.8, 2.7, k), lerp(-2.2, -0.5, k), lerp(1.35, 1.2, k), lerp(-0.8, -0.1, k), 40);
       }
     } else if (t < 89.6) {
       // S8: 100 thin steel plates, 1000 rivets — wing takes shape plate by plate!
@@ -419,8 +419,9 @@ export function createTimeline({ world, dragon, tomas, knights, fx, overlay, cue
       tP.pos = [-3.2, 0, 5.8]; tP.yaw = lerp(0.35, 0.1, alertK); tP.tongs = false; tP.rSh = -0.9; tP.rEl = -0.7; tP.headYaw = -0.35 * alertK;
 
       if (t < 92.2) {
+        fxLight.position.set(-2.0, 4.5, 5.0); fxLight.color.setHex(0xffa050); fxLight.intensity = 22;
         const k = range(t, 89.6, 92.2);
-        setCam(lerp(-4.8, -5.2, k), lerp(2.1, 2.3, k), lerp(3.4, 3.0, k), lerp(0.2, 1.2, k), lerp(1.8, 2.8, k), lerp(6.2, 6.8, k), 36);
+        setCam(lerp(-7.5, -8.2, k), lerp(3.2, 3.8, k), lerp(1.8, 1.2, k), lerp(0.2, 1.2, k), lerp(1.8, 2.6, k), lerp(6.8, 7.2, k), 40);
       } else {
         const k = easeInOut(range(t, 92.2, 96.0));
         setCam(lerp(5, 12, k), lerp(9.5, 12.0, k), lerp(16, 20, k), 32, -24, 92, 42);
@@ -447,13 +448,14 @@ export function createTimeline({ world, dragon, tomas, knights, fx, overlay, cue
       dP.ironWing = true; dP.plates = t >= 106.4 ? 100 : 99; dP.hotPlates = t < 107.4;
 
       if (t < 107.6) {
-        tP.pos = [3.6, 0, 9.6]; tP.yaw = -1.2; tP.tongs = false;
+        tP.pos = [3.4, 0, 12.1]; tP.yaw = Math.PI - 0.15; tP.tongs = false;
         Object.assign(tP, strikeArm(t, S11_FINAL, 0.55));
-        const rivetPt = new THREE.Vector3(2.9, 2.2, 10.5);
+        const rivetPt = new THREE.Vector3(3.1, 1.85, 11.2);
+        fxLight.position.set(3.8, 2.8, 12.4); fxLight.color.setHex(0xffb860); fxLight.intensity = 34 + hit(t, 106.4, 0.02, 0.6) * 55;
         if (t >= 106.4) fx.sparks(t, 106.4, rivetPt, 95, 1.45, 77, 1.1);
         ov.flash = hit(t, 106.45, 0.03, 0.18) * 0.95;
         const k = range(t, 104.8, 107.6);
-        setCam(lerp(5.2, 4.5, k), lerp(2.6, 2.4, k), lerp(7.6, 8.2, k), 2.8, 2.0, 10.4, 30);
+        setCam(lerp(6.8, 6.1, k), lerp(2.6, 2.35, k), lerp(15.2, 14.4, k), 2.8, 1.75, 10.9, 34);
       } else {
         const k = easeOut(range(t, 107.6, 110.5));
         tP.pos = [lerp(1.2, -1.8, k), 0, lerp(6.8, 4.6, k)]; tP.yaw = 0.32; tP.tongs = false;
@@ -499,9 +501,10 @@ export function createTimeline({ world, dragon, tomas, knights, fx, overlay, cue
       fx.snowBlast(t, 116.45, new THREE.Vector3(1.5, 0, 10.5), 16, 420, 41, 2.6, 2.4);
       fx.snowBlast(t, 118.05, new THREE.Vector3(1.5, 0, 10.5), 22, 620, 53, 4.0, 3.0);
       camShake = (hit(t, 116.4, 0.04, 0.5) * 0.25 + hit(t, 118.0, 0.04, 0.7) * 0.42);
+      fxLight.position.set(5.0, 6.2, 7.5); fxLight.color.setHex(0xb8d4f8); fxLight.intensity = 34;
 
       const k = easeInOut(range(t, 110.5, 125.0));
-      setCam(lerp(-8.2, -4.5, k), lerp(2.2, 4.8, k), lerp(2.0, 3.5, k), dP.pos[0], dP.pos[1] + 2.4, dP.pos[2], lerp(42, 48, k));
+      setCam(lerp(-10.5, -5.8, k), lerp(4.2, 5.4, k), lerp(2.6, 3.8, k), dP.pos[0] + 1.2, dP.pos[1] + 2.4, dP.pos[2], lerp(44, 48, k));
     } else if (t < 136.5) {
       // S13: SIGNATURE CONTINUOUS CHASE SHOT — arrows deflect -> over torches -> cloud whiteout -> SUNRISE!
       dVis = true; tVis = false;
@@ -540,19 +543,20 @@ export function createTimeline({ world, dragon, tomas, knights, fx, overlay, cue
       fx.commitArrows();
 
       ov.white = inClouds * 0.92;
-      // Camera sweeps from left-rear -> under-side during arrow pings -> tight chase -> dramatic sunrise hero reveal!
+      // Camera on dragon's LEFT (IRON-WING) side so the 100 steel plates shine & catch arrow sparks + sunrise!
       const k = range(t, 125.0, 136.5);
-      const orbitA = lerp(-2.35, -0.55, smooth(0.45, 0.92, k));
-      const dist = lerp(13.5, 16.5, smooth(0.65, 1.0, k));
-      const hOff = lerp(2.2, 1.8, k) - smooth(0.2, 0.55, k) * 2.5 + smooth(0.65, 1.0, k) * 3.0;
-      setCam(pos.x + Math.sin(orbitA) * dist, pos.y + hOff, pos.z + Math.cos(orbitA) * dist, pos.x + tan.x * 5, pos.y + tan.y * 2 + 0.5, pos.z + tan.z * 5, lerp(46, 40, smooth(0.7, 1.0, k)));
+      const orbitA = lerp(2.25, 0.92, smooth(0.42, 0.92, k));
+      const dist = lerp(14.5, 16.5, smooth(0.65, 1.0, k));
+      const hOff = lerp(2.8, 2.2, k) - smooth(0.2, 0.5, k) * 1.6 + smooth(0.62, 1.0, k) * 3.8;
+      if (dawnSky > 0.2) { fxLight.position.set(pos.x + 12, pos.y + 8, pos.z + 14); fxLight.color.setHex(0xffd28a); fxLight.intensity = 60 * dawnSky; }
+      setCam(pos.x + Math.sin(orbitA) * dist, pos.y + hOff, pos.z + Math.cos(orbitA) * dist, pos.x + 1.5 + tan.x * 4, pos.y + tan.y * 2 + 0.6, pos.z + tan.z * 4, lerp(46, 40, smooth(0.7, 1.0, k)));
       if (dawnSky > 0.3) ov.glows.push({ p: pos.clone().add(new THREE.Vector3(60, 24, 300)), c: [255, 205, 125], r: 320, a: dawnSky * 0.55, screen: true });
     } else {
       // S14: Knights watch dragon soar into sunrise -> Morning forge, Tomas hammers again -> End title
       kTorchOn = 0.25; kLookUp = 1.0;
       dVis = t < 141.0;
       const du = range(t, 136.5, 141.0);
-      dP.pos = [lerp(24, 60, du), lerp(36, 56, du), lerp(110, 210, du)];
+      dP.pos = [lerp(18, 44, du), lerp(24, 38, du), lerp(88, 155, du)];
       dP.yaw = 0.35; dP.pitch = -0.15; dP.tuck = 1; dP.ironWing = true; dP.plates = 100;
       const fl = Math.sin(t * 3.2);
       dP.wingL = wingPose(fl * 0.45 + 0.1, 0, 0, 1); dP.wingR = wingPose(fl * 0.45 + 0.1, 0, 0, 1);
@@ -583,6 +587,16 @@ export function createTimeline({ world, dragon, tomas, knights, fx, overlay, cue
     dragon.root.visible = dVis;
     if (dVis) {
       dragon.update(dP, t);
+      if (camMode === "s4_face") {
+        const k = easeInOut(range(t, 33.8, 39.8));
+        const h = dragon.headWorld;
+        setCam(h.x + lerp(-2.8, -2.2, k), h.y + lerp(0.55, 0.75, k), h.z + lerp(-3.1, -2.7, k), h.x + 0.25, h.y + 0.05, h.z + 0.35, 34);
+      } else if (camMode === "s6_whisper") {
+        const k = easeInOut(range(t, 55.6, 64.5));
+        const h = dragon.headWorld;
+        fxLight.position.set(h.x - 1.8, h.y + 1.2, h.z - 2.2); fxLight.color.setHex(0xffa855); fxLight.intensity = 16;
+        setCam(h.x + lerp(-2.4, -2.0, k), h.y + lerp(0.45, 0.32, k), h.z + lerp(-2.9, -2.5, k), h.x + 0.2, h.y - 0.02, h.z + 0.45, 30);
+      }
       // Dragon nostril steam & fire breath particles using world head transforms
       if (t >= 35.8 && t <= 42.0) { fx.steam(t, 35.8, dragon.nostrilWorld, dragon.headForward, 1); fx.steam(t, 38.6, dragon.nostrilWorld, dragon.headForward, 2); }
       if (t >= 52.8 && t <= 63.5) { fx.steam(t, 52.8, dragon.nostrilWorld, dragon.headForward, 3); fx.steam(t, 57.5, dragon.nostrilWorld, dragon.headForward, 4); fx.steam(t, 60.5, dragon.nostrilWorld, dragon.headForward, 5); }
